@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MovieSent – Dual Sentiment Analyser</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <h1 class="text-center mb-4">🎬 MovieSent</h1>
+  <form method="POST" class="mb-4">
+    <div class="mb-3">
+      <label class="form-label">Paste your movie review below</label>
+      <textarea class="form-control" name="review" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Analyse</button>
+  </form>
+
+  {% if pred_lr %}
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-info text-white">Logistic Regression</div>
+        <div class="card-body">
+          <h5 class="card-title">{{ pred_lr }}</h5>
+          <p class="card-text">Confidence: {{ prob_lr }}%</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-dark text-white">LSTM</div>
+        <div class="card-body">
+          <h5 class="card-title">{{ pred_lstm }}</h5>
+          <p class="card-text">Confidence: {{ prob_lstm }}%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+</body>
+</html>
